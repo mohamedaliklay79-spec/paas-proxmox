@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PaaS Proxmox</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">▲</span>
+      <div>
+        <h1>PaaS Proxmox</h1>
+        <p class="sub">Déployez une application depuis GitHub sur le cluster Proxmox</p>
+      </div>
+    </div>
+    <div class="meta" id="meta"></div>
+  </header>
+
+  <main class="layout">
+    <section class="card form-card" aria-labelledby="form-title">
+      <h2 id="form-title">Nouveau déploiement</h2>
+      <form id="deploy-form" novalidate>
+        <label>Nom de l'application
+          <input name="name" required placeholder="mon-app" pattern="[a-z][a-z0-9-]{1,30}[a-z0-9]" autocomplete="off">
+          <small>Minuscules, chiffres et tirets (3 à 32 caractères).</small>
+        </label>
+
+        <fieldset>
+          <legend>Type de machine</legend>
+          <div class="segmented" id="machine-types"></div>
+        </fieldset>
+
+        <label>Framework
+          <select name="framework" id="framework"></select>
+        </label>
+
+        <label>URL du dépôt GitHub
+          <input name="repo_url" required placeholder="https://github.com/utilisateur/projet" inputmode="url" autocomplete="off">
+        </label>
+
+        <div class="row">
+          <label>Branche
+            <input name="branch" value="main" autocomplete="off">
+          </label>
+          <label>Taille
+            <select name="size" id="size"></select>
+          </label>
+        </div>
+
+        <div id="form-errors" class="errors" role="alert" hidden></div>
+        <button type="submit" id="submit-btn">Déployer</button>
+      </form>
+    </section>
+
+    <section class="apps" aria-labelledby="apps-title">
+      <div class="apps-head">
+        <h2 id="apps-title">Applications</h2>
+        <span class="refresh" id="refresh">Mise à jour automatique toutes les 3 s</span>
+      </div>
+      <div id="apps-list" class="apps-list">
+        <p class="empty">Aucune application pour le moment.</p>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="logs-dialog">
+    <div class="dialog-head">
+      <h3 id="logs-title">Journal</h3>
+      <button type="button" class="ghost" id="logs-close" aria-label="Fermer">✕</button>
+    </div>
+    <pre id="logs-content">Chargement…</pre>
+  </dialog>
+
+  <dialog id="confirm-dialog">
+    <h3>Supprimer l'application ?</h3>
+    <p id="confirm-text"></p>
+    <div class="dialog-actions">
+      <button type="button" class="ghost" id="confirm-cancel">Annuler</button>
+      <button type="button" class="danger" id="confirm-ok">Supprimer</button>
+    </div>
+  </dialog>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
